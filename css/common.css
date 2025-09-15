@@ -1,0 +1,571 @@
+@charset "utf-8";
+
+*{
+  margin: 0;
+  padding: 0;
+}
+
+body{
+  font-family: 'Noto Sans JP','メイリオ','Meiryo','Hiragino Kaku Gothic Pro', sans-serif;
+  color: #000;
+  background-color: #fff;
+}
+
+/* nav全体 */
+nav {
+  /*width: 100%;*/
+  height: 70px;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  background-color: #fff; /* 必要に応じて背景色 */
+}
+nav ul {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rogo {
+  margin-right: 50px; /* ロゴと最初のリンクの間隔 */
+}
+
+nav ul li:not(.rogo) {
+  margin-right: 50px; /* 各メニューの間隔 */
+}
+
+nav ul li:last-child {
+  margin-right: 0; /* 最後のメニューだけ余白なし */
+}
+
+nav ul li a {
+  display: inline-block;
+  color: #176BA9;
+  font-size: 20px;
+  /*font-weight: 500;*/
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+nav ul li a:hover {
+  color: #015CA1;
+  /*font-weight: 600;太くするのあきらめた*/
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+}
+html {
+  scroll-behavior: smooth;
+}
+
+/*トプ画*/
+.top{
+  display: flex;
+  justify-content: center;
+}
+
+/*動画埋め込み*/
+.video-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 100px;
+}
+#movie-player {
+  border: none;
+}
+.video-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, 300px);
+  grid-template-rows: repeat(3, 50px);
+  gap: 10px;
+  max-width: 920px;
+  margin: 10px auto;
+}
+.video-buttons button { 
+  font-family: "Noto Serif JP", serif;
+  font-weight: 600;
+  width: 300px; 
+  height: 50px; 
+  font-size: 20px; 
+  cursor: pointer; 
+  border: none;
+  background-color: #176BA9; /* ← デフォルト色 */
+  color: #fff; 
+  transition: background-color 0.3s;
+}
+/* hover時の色変化は削除 */
+.video-buttons button:hover {
+  background-color: #176BA9;
+}
+.video-buttons button.active { 
+  background-color: #29ABE2; /* ← 選択時の色 */
+}
+/*NEWS*/
+.news{
+  width: 750px;
+  /*background-color: #ddd;*/
+  margin: 100px auto;
+}
+.newstitle{
+  margin: 0 0 30px 0;
+  text-align: center;
+  font-size: 50px;
+}
+.newslists{
+  text-align: center;
+}
+.newsdescription{
+  font-size: 20px;
+  padding: 40px 0 40px 0;
+  border-bottom: 2px solid #000;
+  list-style: none;
+  letter-spacing: 0.03em;
+}
+.newslists a {
+  color: black;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.5s ease;
+}
+
+/* ホバー時の効果 */
+.newslists a:hover {
+  transform: translateX(10px);
+}
+
+/*footer*/
+.footer{
+  background-image:
+    linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+    url(../images/foot.jpg);
+  /*background-color: #ddd;*/
+  width: 100%;
+  height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.sns{
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.sns li img{
+  transition: 0.3s;
+}
+.sns li img:hover {
+  opacity: 0.8;
+  transform: scale(1.1);
+}
+.footercopyright{
+  color: #fff;
+  margin-top: 20px;
+  font-size: 14px;
+}
+.footercopyright a {
+  color: #fff;
+  text-decoration: none;
+}
+.footercopyright a:hover {
+  text-decoration: underline;
+}
+
+/*INTRODUCTION.html*/
+
+/*introduction*/
+.introduction{
+  margin: 0 auto;
+  text-align: center;
+  padding: 50px 20px;
+}
+.introduction h1{
+  font-size: 80px;
+  /*letter-spacing: 0.03em;*/
+}
+.introduction h2{
+  font-size: 110px;
+  letter-spacing: 0.03em;
+}
+.introduction h3{
+  font-size: 30px;
+  letter-spacing: 0.03em;
+}
+.introduction p{
+  margin-top: 20px;
+  line-height: 1.8;
+  letter-spacing: 0.03em;
+}
+
+/*imagegallery*/
+.image-gallery {
+  width: 100%;
+  overflow: hidden; /* はみ出し防止 */
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 横4列 */
+  grid-template-rows: repeat(2, 190px); /* 縦2列、高さは調整可能 */
+  gap: 0; /* 隙間なし */
+}
+.gallery-grid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* 画像を切り取りながら枠に合わせる */
+  display: block;
+}
+
+/*story*/
+
+
+.story {
+  position: relative;        /* オーバーレイ用に相対位置 */
+  margin: 0 auto;
+  text-align: center;
+  padding: 50px 20px;
+  color: #fff;               /* 文字白 */
+  background: url('../images/haikei.jpg') no-repeat center center; /* 背景画像 */
+  background-size: cover;    /* 横幅100%、縦もカバー */
+  overflow: hidden;
+}
+/* 黒いガラスのオーバーレイ */
+.story::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.6); /* 黒50%透明 */
+  z-index: 1;
+}
+.story h1{
+  font-size: 80px;
+}
+.story p{
+  margin: 30px 0;
+  line-height: 1.8;
+  letter-spacing: 0.03em;
+}
+/* 文字をオーバーレイの上に表示 */
+.story h1,
+.story p {
+  position: relative;
+  z-index: 2;
+}
+
+
+/* フォント設定 */
+h1, h2, h3 {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-weight: 700; /* 太字 */
+}
+
+p {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-weight: 400; /* 通常の太さ */
+}
+
+
+
+/*staff.html*/
+body.staff-page {
+  margin: 0;
+  position: relative;
+}
+body.staff-page::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: var(--bg-image);
+  background-attachment: var(--bg-attachment, fixed);
+  background-size: cover;
+  background-position: center;
+  z-index: -1;
+  transition: background-image 0.5s ease;
+}
+.thirdpage-bg {
+  width: 1000px;              /* 横幅1000px */
+  margin: 0 auto;             /* 中央寄せ */
+  margin-top: 0;  /* nav直下にぴったりくっつけたいなら0 */
+  background: rgba(0, 0, 0, 0.5);  /* 半透明の黒ガラス風 */
+}
+.thirdpage{
+  width: 800px;      /* 横幅固定 */
+  margin: 0 auto;    /* 中央寄せ */
+  box-sizing: border-box;
+  /*background-color: #ddd;*/
+}
+
+/*kantoku*/
+.staff{
+  padding-bottom: 50px;
+}
+.staff h1{
+  font-family: "Noto Serif JP", serif;
+  font-weight: 700;
+  font-size: 40px;
+  text-align: center;
+  margin-bottom: 20px;
+  padding-top: 50px;
+  color: #fff;
+}
+.staff h2{
+  font-family: "Noto Serif JP", serif;
+  font-weight: 600;
+  font-size: 45px;
+  text-align: center;
+  margin-bottom: 20px;
+  color: #fff;
+}
+.staff div{}
+.staff div img{}
+.staff div h3{
+  font-size: 25px;
+  text-align: center;
+  margin: 20px 0;
+  color: #fff;
+}
+.staff div p{
+  margin: 20px 0;
+  line-height: 1.8;
+  letter-spacing: 0.03em;
+  color: #fff;
+}
+
+/*cast*/
+.characters{
+  margin-top: 50px;
+  padding-bottom: 50px;
+}
+.characters h2 {
+  font-family: "Noto Serif JP", serif;
+  font-weight: 700;
+  font-size: 40px;
+  text-align: center;
+  margin: 0 0 40px 0;
+  color: #fff;
+}
+
+.character-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 200px);
+  grid-auto-rows: 200px;
+  gap: 0; /* 画像の間隔 */
+  justify-content: center; /* 中央寄せ */
+}
+
+.character img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.character img:hover {
+  transform: scale(1.05); /* ホバーで少し拡大 */
+}
+
+.character.empty {
+  background: transparent; /* 空白のマス */
+}
+/*モーダル*/
+/* モーダル全体（背景部分） */
+.modal {
+  position: fixed;
+  z-index: 1000;
+  inset: 0; /* left:0; top:0; width:100%; height:100%; の省略形 */
+  background-color: rgba(0,0,0,0.6);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;         /* 非表示時はクリックできない */
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.modal.show {
+  opacity: 1;
+  visibility: visible;         /* ← 表示状態 */
+  pointer-events: auto;         /* 表示時は操作可能 */
+}
+
+.modal-content {
+  position: relative;
+  background: white;
+  padding: 20px;
+  max-width: 90%;
+  max-height: 90%;
+  width: 80%;         /* ← 横幅をある程度固定 */
+  height: 80%;        /* ← 高さも固定（中身に依存しない） */
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.modal-layout {
+  display: grid;
+  grid-template-columns: 500px 1fr; /* 左：固定幅 / 右：自動 */
+  gap: 20px;
+  align-items: center;
+  height: 100%;                     /* モーダル全体の高さに合わせる */
+}
+
+.modal-left {
+  display: flex;
+  align-items: center;   /* 縦中央 */
+  justify-content: flex-start; /* 左寄せ */
+  width: 500px;          /* 枠の横幅固定 */
+  height: 100%;          /* モーダル高さに合わせる */
+  overflow: hidden;      /* 拡大画像が枠外にはみ出さない */
+  padding-left: 20px; /* 左側の空白 */
+}
+
+.modal-left img {
+  width: 100%;           /* 枠に合わせる */
+  height: 100%;
+  object-fit: contain;
+  transform: scale(1.05);    /* 最初は少し大きめ */
+  transition: transform 4s ease;
+}
+
+.modal.show .modal-left img {
+  transform: scale(1);       /* 枠サイズに収まる */
+}
+
+/* 閉じるとき用：拡大縮小アニメーションオフ */
+.modal.hide-animation .modal-left img {
+  transition: none;
+}
+
+.modal-right {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-right: 30px; /* ← 右端に余白を追加 */
+  padding-left: 40px; /* 左側の空白 */
+  box-sizing: border-box; /* 内側の余白として扱う */
+}
+
+.modal-right h2 {
+  font-size: 30px;
+  font-family: "Noto Serif JP", serif;
+  font-weight: 700;
+}
+
+.modal-right h3 {
+  margin-top: 20px;
+  font-family: "Noto Serif JP", serif;
+  font-weight: 700;
+}
+
+.modal-actor {
+  display: flex;
+  gap: 15px;
+  margin-top: 15px;
+  align-items: flex-start;
+}
+
+.modal-actor img {
+  width: 220px;
+  height: auto;
+  /*border-radius: 8px;*/
+}
+
+.modal-content h4 {
+  font-size: 14px;
+  margin-top: 16px;
+  margin-bottom: 4px;
+  color: #444;
+  font-weight: bold;
+}
+.modal-content p {
+  font-size: 0.9rem;
+  /*line-height: 1.2;*/
+  letter-spacing: 0.03em;
+}
+
+.close {
+  position: absolute;         /* ← 固定 */
+  top: 12px;                  /* お好みで微調整 */
+  right: 12px;
+  width: 40px;                /* クリックしやすいヒットエリア */
+  height: 40px;
+  display: flex;              /* 中央に×を配置 */
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  line-height: 1;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  z-index: 1;                 /* 念のため */
+}
+.close:hover { opacity: 0.7; }
+.close:focus-visible {
+  outline: 2px solid #176BA9;
+  outline-offset: 2px;
+}
+
+/*テーマソング*/
+.themesong{
+  text-align: center;
+  color: #fff;
+  padding-bottom: 200px;
+}
+.song{
+  font-size: 40px;
+  margin: 50px 0 40px;
+  font-family: "Noto Serif JP", serif;
+  font-weight: 700;
+}
+.singer{
+  font-size: 45px;
+  font-family: "Cinzel", serif;
+  font-weight: 500;
+}
+.songtitle{
+  font-size: 80px;
+  font-family: "Cinzel", serif;
+  font-weight: 600;
+}
+.songsubtitle{
+  font-size: 45px;
+  font-family: "Cinzel", serif;
+  font-weight: 500;
+}
+.singerimg{
+  margin: 50px 0;
+}
+
+.youtube-container {
+  position: relative;
+  width: 100%;
+  max-width: 800px;      /* 好きな最大幅を指定 */
+  margin: 0 auto;        /* 中央寄せ */
+  padding-bottom: 56.25%; /* 16:9 の比率 */
+  height: 0;
+  overflow: hidden;
+}
+
+.youtube-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+
+

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+
+<html lang="ja"> 
+
+  <head>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+
+    <title>『アバター：ウェイ・オブ・ウォーター』公式サイト</title>
+
+    <link rel="stylesheet" type="text/css" href="css/common.css">
+
+    <!-- AOS CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+    <style>
+      /* 上下動を無効化して透明度のみのアニメーション */
+      .aos-init.aos-animate {
+        transform: none !important;
+      }
+    </style>
+
+    <!-- Google Fonts: Noto Sans JP 読み込み -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@200..900&display=swap" rel="stylesheet">
+
+  </head>
+
+  <body>
+
+    <nav>
+      <ul>
+        <li class="rogo">
+          <a href="index.html">
+            <img src="images/rogo.png" width="158" height="50" alt="ロゴ">
+          </a>
+        </li>
+        <li><a href="index.html">TOP</a></li>
+        <li><a href="index.html#news">NEWS</a></li>
+        <li><a href="introduction.html">INTRODUCTION</a></li>
+        <li><a href="staff.html">STAFF/CAST</a></li>
+      </ul>
+    </nav>
+
+
+  <main>
+
+      <!-- トプ画 -->
+      <section class="top" data-aos="fade">
+        <img src="images/topuga.jpg" width="1521" height="1075" alt="トップ画像">
+      </section>
+
+      <!-- 動画 -->
+      <section data-aos="fade">
+
+
+        <div class="video-container">
+          <iframe 
+          id="movie-player" 
+          width="914" 
+          height="514" 
+          src="https://www.youtube.com/embed/Om7LvP3Pl_0" 
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+          referrerpolicy="strict-origin-when-cross-origin" 
+          allowfullscreen>
+          </iframe>
+        </div>
+
+        <div class="video-buttons">
+          <button onclick="changeVideo('Om7LvP3Pl_0'); selectButton(this);">本予告</button>
+          <button onclick="changeVideo('zHcuvt8R7uU'); selectButton(this);">特報</button>
+          <button onclick="changeVideo('PY7yZf9uIn4'); selectButton(this);">スペシャル映像</button>
+          <button onclick="changeVideo('TYHYm3wKHSo'); selectButton(this);">テーマソング</button>
+          <button onclick="changeVideo('R6HmEYFw1Pw'); selectButton(this);">特別映像１</button>
+          <button onclick="changeVideo('yWqxmr1zSgM'); selectButton(this);">特別映像２</button>
+          <button onclick="changeVideo('X3Q1E_Day0M'); selectButton(this);">特別映像３</button>
+          <button onclick="changeVideo('aVnxE1s3SY8'); selectButton(this);">特別映像４</button>
+          <button onclick="changeVideo('V4VsZi0jBdg'); selectButton(this);">特別映像５</button>
+        </div>
+
+      </section>
+
+
+      <!-- NEWS -->
+      <section id="news" class="news">
+        <h1 class="newstitle" data-aos="fade">NEWS</h1>
+        <ul class="newslists">
+          <li class="newsdescription" data-aos="fade">
+            <a href="https://www.20thcenturystudios.jp/movies/avatar3/news/20250829_01" target="_blank" rel="noopener noreferrer">
+              再上映決定：2025年10月3日から限定公開へ。
+            </a>
+          </li>
+          <li class="newsdescription" data-aos="fade">
+            <a href="https://www.cinemanavi.com/article_detail/id/7669/%E3%82%BE%E3%83%BC%E3%82%A4%E3%83%BB%E3%82%B5%E3%83%AB%E3%83%80%E3%83%8A%EF%BC%86%E3%82%B7%E3%82%AC%E3%83%BC%E3%83%8B%E3%83%BC%E3%83%BB%E3%82%A6%E3%82%A3%E3%83%BC%E3%83%90%E3%83%BC%E3%82%82%E3%83%97%E3%83%AC%E3%82%BC%E3%83%B3%E3%82%BF%E3%83%BC%E3%81%AB%E7%99%BB%E5%A0%B4%EF%BC%81%E3%80%8E%E3%82%A2%E3%83%90%E3%82%BF%E3%83%BC%EF%BC%9A%E3%82%A6%E3%82%A7%E3%82%A4%E3%83%BB%E3%82%AA%E3%83%96%E3%83%BB%E3%82%A6%E3%82%A9%E3%83%BC%E3%82%BF%E3%83%BC%E3%80%8F%E7%AC%AC95%E5%9B%9E%E3%82%A2%E3%82%AB%E3%83%87%E3%83%9F%E3%83%BC%E8%B3%9E%20(R)%20%E8%A6%96%E8%A6%9A%E5%8A%B9%E6%9E%9C%E8%B3%9E%E5%8F%97%E8%B3%9E%EF%BC%81.html" target="_blank" rel="noopener noreferrer">
+              第95回アカデミー賞視覚効果賞に受賞
+            </a>
+          </li>
+          <li class="newsdescription" data-aos="fade">
+            <a href="https://www.oricon.co.jp/news/2270405/full/" target="_blank" rel="noopener noreferrer">
+              大ヒット：全世界興行収入歴代3位を記録
+            </a>
+          </li>
+        </ul>
+      </section>
+
+  </main>
+
+
+    <footer>
+      <div class="footer" data-aos="fade">
+        <ul class="sns">
+          <li>
+            <a href="https://www.instagram.com/avatar/" target="_blank">
+              <img src="images/insta2.png" width="40" height="40" alt="Instagram">
+            </a>
+          </li>
+          <li>
+            <a href="https://x.com/avatarmovie_jp" target="_blank">
+              <img src="images/x.png" width="40" height="40" alt="Twitter(X)">
+            </a>
+          </li>
+          <li>
+            <a href="https://www.youtube.com/@AvatarOfficial" target="_blank">
+              <img src="images/youtube.png" width="40" height="40" alt="YouTube">
+            </a>
+          </li>
+        </ul>
+        <!-- Figmaリンクを追加 -->
+        <p class="footercopyright">
+          <a href="https://www.figma.com/design/haEEh7ufR70XF8nY9g54eV/%E6%98%A0%E7%94%BB%E5%85%AC%E5%BC%8F%E3%82%B5%E3%82%A4%E3%83%88?node-id=0-1&p=f&t=NPujt7iVO1zliz3x-0" target="_blank">layout:Figma</a>
+        </p>
+        <p class="footercopyright">
+          copyright &copy;
+          <script>
+            new Date().getFullYear() > 2000 && document.write("" + new Date().getFullYear());
+          </script>
+          InoueHaruki. All rights reserved.
+        </p>
+      </div>
+    </footer>
+
+
+  <!-- AOS JS -->
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script>
+      AOS.init({
+        duration: 1200,
+        easing: 'ease-out',
+        once: false,
+        mirror: true
+      });
+    </script>
+
+
+<!-- ここでJSファイルを読み込む -->
+    <script src="js/script.js"></script>
+
+  </body>
+
+</html>
